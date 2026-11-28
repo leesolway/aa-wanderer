@@ -23,7 +23,7 @@ def _acl_ids_for_groups(group_ids: list) -> list[int]:
 
     return list(
         AstropathACLMapping.objects.filter(group_id__in=group_ids)
-        .values_list("acl_id", flat=True)
+        .values_list("acl__acl_id", flat=True)
         .distinct()
     )
 
